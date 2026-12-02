@@ -783,91 +783,216 @@
       navigator.clipboard?.writeText(txt || "");
     }
 
-    function copyEmailDraft() {
-      copyText(document.getElementById("emailDraftBox").textContent);
-    }
-
-    function renderAuditReport(data) {
-      lastAuditReport = data;
-      const ar = currentLang === "ar";
-      const breakers = data.deal_breakers_triggered ?? 0;
-
-      document.getElementById("alertBox").style.display = breakers > 0 ? "block" : "none";
-      document.getElementById("mScore").textContent = `${data.overall_risk_score ?? 0} / 100`;
-      document.getElementById("mBreakers").textContent = breakers;
-      document.getElementById("mExposure").textContent = data.estimated_financial_exposure || "N/A";
-      document.getElementById("mType").textContent = `${data.document_type || "Contract"} • ${data.page_count || "-"}p`;
-      document.getElementById("docMetaBadge").textContent = `Doc: ${data.document_type || "Contract"}`;
-      document.getElementById("summaryBox").textContent = data.contract_summary || "-";
-      document.getElementById("emailDraftBox").textContent = data.negotiation_email_draft || "-";
-
-      // Missing protections
-      const missEl = document.getElementById("missingList");
-      missEl.innerHTML = "";
-      (data.missing_protections || []).forEach(item => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        missEl.appendChild(li);
-      });
-
-      // Risks list
-      const listEl = document.getElementById("findingsList");
-      listEl.innerHTML = "";
-      const risks = (data.detected_risks || []).filter(r => {
-        if (currentFilter === "ALL") return true;
-        if (currentFilter === "DEAL_BREAKER") return Boolean(r.is_deal_breaker);
-        return r.risk_level === currentFilter;
-      });
-
-      risks.forEach(r => {
-        const div = document.createElement("div");
-        div.className = "risk-item";
-        if (r.risk_level === "Medium" && !r.is_deal_breaker) div.style.borderInlineStartColor = "var(--warn)";
-        const tag = r.is_deal_breaker ? (ar ? "خط أحمر • مرتفعة" : "DEAL-BREAKER • HIGH") : (r.risk_level || "RISK");
-        const redline = r.alternative_wording || r.recommended_action || "";
-        div.innerHTML = `
-          <div class="risk-top">
-            <span>${r.clause_title} (${ar ? "صفحة" : "Page"} ${r.page_number})</span>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <button class="btn-mini" onclick='copyText(${JSON.stringify(redline)})'>${ar ? "نسخ التعديل" : "Copy Redline"}</button>
-              <span class="tag">${tag}</span>
-            </div>
-          </div>
-          ${r.exact_quote ? `<div class="quote-box">"${r.exact_quote}"</div>` : ""}
-          <p>${r.explanation || ""}</p>
-          ${r.financial_exposure_estimate ? `<p><strong>${ar ? "التعرض المالي:" : "Exposure:"}</strong> ${r.financial_exposure_estimate}</p>` : ""}
-          ${r.playbook_violation ? `<p><strong>${ar ? "مخالفة السياسة:" : "Playbook:"}</strong> ${r.playbook_violation}</p>` : ""}
-          <div class="fix-box"><strong>${ar ? "الصياغة البديلة المقترحة:" : "Alternative Wording:"}</strong> ${redline}</div>
-        `;
-        listEl.appendChild(div);
-      });
-
-      // RFP Matrix
-      const rfpBody = document.getElementById("rfpTableBody");
-      rfpBody.innerHTML = "";
-      const rows = data.rfp_compliance_matrix || [];
-      if (!rows.length) {
-        rfpBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${ar ? "لا توجد بنود RFP في هذا المستند." : "No RFP requirements in this document."}</td></tr>`;
-      } else {
-        rows.forEach(m => {
-          const cls = m.compliance_status === "Compliant" ? "tag-ok" : (m.compliance_status === "Non-Compliant" ? "" : "tag-warn");
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td><strong>${m.requirement_number}</strong></td>
-            <td>${m.client_requirement}</td>
-            <td><span class="tag ${cls}">${m.compliance_status}</span></td>
-            <td>${m.bidder_response}</td>
-          `;
-          rfpBody.appendChild(tr);
-        });
+    function toggleLang() {
+      const wasShowingSample = lastAuditReport === sampleAuditData || lastAuditReport === sampleAuditDataEn;
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = currentLang === "ar" ? "English" : "العربية";
+      applyUiLanguage();
+      if (wasShowingSample) {
+        loadSampleAudit();
+      } else if (lastAuditReport) {
+        renderAuditReport(lastAuditReport);
       }
     }
 
-    function loadSampleAudit() {
-      renderAuditReport(sampleAuditData);
-      document.getElementById("statusMsg").textContent = currentLang === "ar" ? "تم تحميل معاينة شاملة لجميع الميزات" : "Loaded full feature sample";
+    function applyUiLanguage() {
+      const ar = currentLang === "ar";
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText("heroBadge", ar
+        ? "منظومة الذكاء الاصطناعي الشاملة لتدقيق العقود وعروض الأسعار (RFP)"
+        : "COMPLETE CONTRACT & RFP AI INTELLIGENCE SUITE");
+      setText("heroTitle", ar
+        ? "تدقيق المخاطر، مقارنة النسخ، تتبع التفاوض، والتصدير القانوني الفوري"
+        : "Risk Auditing, Version Comparison, Negotiation Timeline & Instant Export");
+      setText("heroDesc", ar
+        ? "منصة متكاملة لكشف الخطوط الحمراء (Deal-Breakers)، فحص مصفوفة الامتثال للـ RFP، إخفاء البيانات الحساسة (PII Masking)، مقارنة مسودات التعديل، وتوليد تقارير Word و Excel ومذكرات Redline."
+        : "Detect deal-breakers, audit RFP compliance matrices, mask sensitive PII locally, compare redlined drafts, and export ready-to-send Word, Redline DOCX, and Excel reports.");
+
+      setText("connTitle", ar ? "⚙️ إعدادات المحرك، الاختصاص القانوني، وحماية البيانات" : "⚙️ Engine, Jurisdiction & Security Settings");
+      setText("connHint", ar ? "تُطبق على جميع الأدوات أدناه" : "Applied across all tools below");
+      setText("apiLabel", ar ? "رابط الخادم الأساسي (Backend Base URL)" : "Backend Base URL");
+      setText("keyLabel", ar ? "مفتاح Gemini API (اختياري إذا كان محفوظاً بالخادم)" : "Gemini API Key (Optional if set on server)");
+      setText("jurLabel", ar ? "النظام القانوني / الاختصاص القضائي" : "Governing Law / Jurisdiction");
+
+      const jurSelect = document.getElementById("jurisdiction");
+      if (jurSelect) {
+        const currentJur = jurSelect.value;
+        const jurOptions = ar
+          ? [
+              ["General International Commercial Law", "القانون التجاري الدولي العام"],
+              ["Common Law / UK / US", "القانون العام (بريطانيا / أمريكا)"],
+              ["UAE Law", "قانون دولة الإمارات العربية المتحدة"],
+              ["Saudi Arabian Law (KSA)", "النظام التجاري السعودي"]
+            ]
+          : [
+              ["General International Commercial Law", "General International Commercial Law"],
+              ["Common Law / UK / US", "Common Law (UK / US)"],
+              ["UAE Law", "UAE Law"],
+              ["Saudi Arabian Law (KSA)", "Saudi Arabian Law (KSA)"]
+            ];
+        jurSelect.innerHTML = jurOptions
+          .map(([v, label]) => `<option value="${v}">${label}</option>`)
+          .join("");
+        jurSelect.value = currentJur;
+      }
+
+      setText("tabAuditBtn", ar ? "🛡️ 1. تدقيق العقد / RFP" : "🛡️ 1. Contract & RFP Audit");
+      setText("tabCompareBtn", ar ? "⚖️ 2. مقارنة نسختين" : "⚖️ 2. Compare Versions");
+      setText("tabAskBtn", ar ? "💬 3. اسأل العقد" : "💬 3. Ask Contract");
+      setText("tabTimelineBtn", ar ? "📈 4. تتبع جولات التفاوض" : "📈 4. Negotiation Timeline");
+
+      setText("uploadTitle", ar ? "📄 رفع العقد أو ملف الـ RFP (صيغة PDF)" : "📄 Upload Contract or RFP (PDF)");
+      if (!auditFile) {
+        setText("fileLabel", ar ? "لم يتم اختيار ملف" : "No file selected");
+      }
+      setText("dropText", ar ? "⬆️ اسحب ملف PDF هنا أو انقر للاختيار" : "⬆️ Drop PDF here or click to select");
+      setText("dropSub", ar
+        ? "يدعم العقود النصية والممسوحة ضوئياً (Scanned OCR) وعروض الأسعار"
+        : "Supports text PDFs, scanned documents (OCR), and RFPs");
+      setText("dbLabel", ar ? "الخطوط الحمراء غير القابلة للتفاوض (Deal-Breakers)" : "Non-Negotiable Deal-Breakers");
+      setText("pbLabel", ar ? "سياسة الشركة الداخلية (Company Playbook)" : "Company Internal Legal Playbook");
+
+      setText("advTitle", ar ? "🔒 قواعد إضافية وإخفاء البيانات الحساسة (PII Masking)" : "🔒 Custom Rules & Local PII Masking");
+      setText("crLabel", ar ? "قواعد امتثال مخصصة (Custom Compliance Rules)" : "Custom Compliance Rules");
+      setText("piiLabel", ar ? "تفعيل إخفاء الإيميلات وأرقام الهواتف والحسابات تلقائياً (PII Masking)" : "Auto-mask emails, phones & account IDs locally (PII Masking)");
+      setText("customPiiLabel", ar ? "أسماء شركات أو أشخاص سرية لإخفائها مؤقتاً (مفصولة بفاصلة)" : "Custom sensitive names/terms to redact (comma-separated)");
+      setText("runBtn", ar ? "⚡ بدء التدقيق الشامل" : "⚡ Run Full Audit");
+      setText("sampleBtn", ar ? "معاينة تقرير كامل" : "Load Full Sample");
+
+      setText("alertBox", ar
+        ? "🛑 تنبيه خط أحمر: تم رصد انتهاك لبند غير قابل للتفاوض يتطلب تعديلاً إلزامياً قبل التوقيع."
+        : "🛑 Deal-Breaker Alert: A non-negotiable clause violation was detected and requires mandatory revision before signing.");
+
+      setText("kScore", ar ? "مؤشر المخاطر" : "Risk Score");
+      setText("kBreakers", ar ? "الخطوط الحمراء" : "Deal-Breakers");
+      setText("kExposure", ar ? "التعرض المالي التقديري" : "Est. Financial Exposure");
+      setText("kType", ar ? "نوع المستند / الصفحات" : "Doc Type / Pages");
+
+      setText("exportTitle", ar ? "📥 تصدير التقارير الاحترافية الجاهزة (Word / Redline / Excel)" : "📥 Export Professional Reports (Word / Redline / Excel)");
+      setText("expWordBtn", ar ? "📄 تحميل تقرير Word (.docx)" : "📄 Download Word Report (.docx)");
+      setText("expRedlineBtn", ar ? "✍️ تحميل مذكرة التعديل المضاد Redline (.docx)" : "✍️ Download Redline Counter-Proposal (.docx)");
+      setText("expExcelBtn", ar ? "📊 تحميل جدول المخاطر والـ RFP (.xlsx)" : "📊 Download Excel Matrix (.xlsx)");
+
+      setText("sumTitle", ar ? "📋 الملخص التنفيذي" : "📋 Executive Summary");
+      setText("missTitle", ar ? "🛡️ البنود الوقائية الناقصة (Missing Protections)" : "🛡️ Missing Protections");
+      setText("findingsTitle", ar ? "🚨 المخاطر المكتشفة والصياغات البديلة (Alternative Wording)" : "🚨 Detected Risks & Alternative Wording");
+      setText("fAll", ar ? "الكل" : "All");
+      setText("fDb", ar ? "خطوط حمراء" : "Deal-Breakers");
+      setText("fHigh", ar ? "مرتفعة" : "High");
+      setText("fMed", ar ? "متوسطة" : "Medium");
+
+      setText("rfpTitle", ar ? "📑 مصفوفة الامتثال لطلبات تقديم العروض (RFP Compliance Matrix)" : "📑 RFP Compliance Matrix");
+      setText("thReq", ar ? "البند" : "Req #");
+      setText("thClientReq", ar ? "متطلب العميل" : "Client Requirement");
+      setText("thStatus", ar ? "حالة الامتثال" : "Compliance Status");
+      setText("thResp", ar ? "الرد المقترح" : "Proposed Response");
+
+      setText("emailTitle", ar ? "✉️ مسودة بريد التفاوض الدبلوماسي (Negotiation Email Draft)" : "✉️ Negotiation Email Draft");
+      setText("copyEmailBtn", ar ? "نسخ البريد" : "Copy Email");
+
+      // Compare / Ask / Timeline labels
+      setText("compPanelTitle", ar ? "⚖️ مقارنة العقد الأصلي مع النسخة المعدلة وكشف الفخاخ المخفية" : "⚖️ Compare Original vs. Revised Contract & Catch Hidden Traps");
+      setText("origLbl", ar ? "1. العقد الأصلي (Original PDF)" : "1. Original Contract (PDF)");
+      setText("revLbl", ar ? "2. العقد المعدّل (Revised PDF)" : "2. Revised Contract (PDF)");
+      setText("quickDiffLbl", ar ? "تفعيل الفحص المسبق للأسطر المعدّلة (Local Unified Diff Pre-Scan)" : "Enable local unified diff pre-scan");
+      setText("runCompareBtn", ar ? "⚖️ مقارنة النسختين الآن" : "⚖️ Compare Versions Now");
+      setText("sampleCompBtn", ar ? "معاينة نتيجة مقارنة" : "Load Sample Comparison");
+      setText("kImpScore", ar ? "نسبة التحسن والأمان" : "Safety / Improvement Score");
+      setText("kVerdict", ar ? "التوصية القانونية النهائية" : "Final Recommendation");
+      setText("compSummaryTitle", ar ? "📋 ملخص التغييرات بين النسختين" : "📋 Changes Summary");
+
+      setText("askPanelTitle", ar ? "💬 اسأل المستشار القانوني الذكي عن أي بند في العقد" : "💬 Ask AI Legal Counsel About Any Clause");
+      setText("askFileLbl", ar ? "اختر ملف العقد (PDF)" : "Select Contract File (PDF)");
+      setText("askQuestionLbl", ar ? "سؤالك حول العقد" : "Your Question About the Contract");
+      setText("runAskBtn", ar ? "🔍 الحصول على الإجابة من العقد" : "🔍 Get Answer from Contract");
+      setText("sampleAskBtn", ar ? "معاينة إجابة نموذجية" : "Load Sample Answer");
+      setText("askAnsTitle", ar ? "📌 الإجابة الموثقة برقم الصفحة" : "📌 Page-Cited Answer");
+
+      setText("tlPanelTitle", ar ? "📈 تتبع مسار جولات التفاوض المتعددة (V1 → V2 → V3...)" : "📈 Multi-Round Negotiation Timeline (V1 → V2 → V3...)");
+      setText("tlFilesLbl", ar ? "اختر ملفات النسخ بالترتيب الزمني (يمكن تحديد عدة ملفات PDF معاً)" : "Select version PDFs in chronological order (multiple files supported)");
+      setText("runTlBtn", ar ? "📈 تحليل مسار التفاوض" : "📈 Analyze Negotiation Timeline");
+      setText("sampleTlBtn", ar ? "معاينة خط زمني" : "Load Sample Timeline");
+      setText("tlVerdictTitle", ar ? "🧭 الخلاصة ونصائح كسب الجولة القادمة" : "🧭 Verdict & Next-Round Leverage Tips");
     }
 
+    function loadSampleAudit() {
+      const data = currentLang === "en" ? sampleAuditDataEn : sampleAuditData;
+      renderAuditReport(data);
+      document.getElementById("statusMsg").textContent = currentLang === "ar"
+        ? "تم تحميل معاينة شاملة لجميع الميزات"
+        : "Loaded full feature sample";
+    }
+        const sampleAuditDataEn = {
+      filename: "Enterprise_MSA_RFP_2026.pdf",
+      page_count: 8,
+      is_scanned: false,
+      document_type: "Contract",
+      contract_summary: "High-value Master Services Agreement draft containing uncapped indemnity obligations and a clause assigning pre-existing software tools to the client. Amend the two core clauses and add a Force Majeure clause before signing.",
+      overall_risk_score: 88,
+      deal_breakers_triggered: 1,
+      estimated_financial_exposure: "$240,000",
+      detected_risks: [
+        {
+          clause_title: "Clause 9.2 — Uncapped Liability & Indemnity",
+          page_number: 4,
+          risk_level: "High",
+          is_deal_breaker: true,
+          deal_breaker_reason: "Violates Deal-Breaker rule: no uncapped financial indemnity exposure.",
+          exact_quote: "Provider shall indemnify Client without any monetary cap for all direct, indirect, and consequential losses.",
+          explanation: "Exposes your company to open-ended financial claims exceeding total contract value.",
+          financial_exposure_estimate: "$200,000+",
+          playbook_violation: "Liability cap must not exceed 1x annual contract fees.",
+          recommended_action: "Cap liability and exclude consequential damages.",
+          alternative_wording: "Provider's aggregate liability shall be capped at the total fees paid in the preceding 12 months, and neither party shall be liable for indirect or consequential damages."
+        },
+        {
+          clause_title: "Clause 12.1 — Pre-Existing IP Assignment",
+          page_number: 7,
+          risk_level: "High",
+          is_deal_breaker: false,
+          deal_breaker_reason: null,
+          exact_quote: "All software, scripts, and methodologies used during the engagement become sole property of Client.",
+          explanation: "Transfers ownership of your pre-existing tools and frameworks to the counterparty.",
+          financial_exposure_estimate: "$40,000",
+          playbook_violation: "Retain full ownership of Background IP.",
+          recommended_action: "Limit assignment to custom deliverables and grant a license for pre-existing tools.",
+          alternative_wording: "Provider retains full ownership of pre-existing tools, scripts, and Background IP, granting Client a non-exclusive license to use them solely as embedded in the project deliverables."
+        }
+      ],
+      missing_protections: [
+        "Force Majeure clause protecting both parties during extraordinary events.",
+        "Dispute resolution and expedited commercial arbitration clause.",
+        "15-day cure period to remedy any breach prior to termination."
+      ],
+      rfp_compliance_matrix: [
+        {
+          requirement_number: "REQ-01",
+          client_requirement: "99.9% monthly system uptime commitment",
+          compliance_status: "Compliant",
+          bidder_response: "We commit to 99.9% uptime with 24/7 automated monitoring."
+        },
+        {
+          requirement_number: "REQ-04",
+          client_requirement: "Encrypt data in transit and at rest using AES-256",
+          compliance_status: "Compliant",
+          bidder_response: "All data is encrypted via TLS 1.3 in transit and AES-256 at rest."
+        },
+        {
+          requirement_number: "REQ-09",
+          client_requirement: "Accept a 25% penalty for a single day of delay",
+          compliance_status: "Non-Compliant",
+          bidder_response: "We propose a tiered delay fee capped at 5% of the overdue milestone with a 5-business-day grace period."
+        }
+      ],
+      negotiation_email_draft: "Dear Legal and Procurement Team,\n\nThank you for sharing the draft agreement. Following our legal and commercial review, we are pleased to proceed to execution once the proposed revisions to Clause 9.2 (1x annual fees liability cap) and Clause 12.1 (retention of pre-existing Background IP) are incorporated as redlined.\n\nBest regards."
+    };
+    
     async function runAudit() {
       const base = getBaseUrl();
       const statusMsg = document.getElementById("statusMsg");
