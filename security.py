@@ -17,22 +17,22 @@ def mask_sensitive_data(text: str, custom_terms: list[str] | None = None) -> tup
             mapping[placeholder] = match
             counter += 1
 
-    # 2. Phone numbers (international or local sequences with optional + / dashes / spaces)
-    phone_pattern = re.compile(r"(?<!\w)(?:\+?\d[\d\s\-().]{7,}\d)(?!\w)")
+    # 2. IBAN / Account / Long numeric reference IDs (12+ digits/alphanumerics)
+    account_pattern = re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b|\b\d{12,24}\b")
+    for match in account_pattern.findall(text):
+        if match not in mapping.values():
+            placeholder = f"[REF_ID_{counter}]"
+            mapping[placeholder] = match
+            counter += 1
+
+    # 3. Phone numbers (international or local sequences with optional + / dashes / spaces)
+    phone_pattern = re.compile(r"(?<!\w)(?:\+\d[\d\s\-().]{7,}\d|\(\d{2,4}\)[\s\-]?\d[\d\s\-().]{6,}\d)(?!\w)")
     for match in phone_pattern.findall(text):
         cleaned = match.strip()
         digits_only = re.sub(r"\D", "", cleaned)
         if 8 <= len(digits_only) <= 15 and cleaned not in mapping.values():
             placeholder = f"[PHONE_{counter}]"
             mapping[placeholder] = cleaned
-            counter += 1
-
-    # 3. IBAN / Account / Long numeric reference IDs (12+ digits/alphanumerics)
-    account_pattern = re.compile(r"\b[A-Z]{2}\d{2}[A-Z0-9]{10,30}\b|\b\d{12,24}\b")
-    for match in account_pattern.findall(text):
-        if match not in mapping.values():
-            placeholder = f"[REF_ID_{counter}]"
-            mapping[placeholder] = match
             counter += 1
 
     # 4. User-specified sensitive terms/names (optional)
@@ -57,7 +57,8 @@ def unmask_report_text(text: str | None, mapping: dict[str, str]) -> str:
     if not text:
         return ""
     unmasked = text
-    for placeholder, original in mapping.items():
+    # Sort longest placeholders first to avoid any prefix collision
+    for placeholder, original in sorted(mapping.items(), key=lambda item: len(item[0]), reverse=True):
         unmasked = unmasked.replace(placeholder, original)
     return unmasked
-                                    
+        
