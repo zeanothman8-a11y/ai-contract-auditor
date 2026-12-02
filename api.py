@@ -1,8 +1,9 @@
 import os
-from typing import Optional
+from typing import Literal, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 
 from auditor import (
     analyze_negotiation_timeline,
@@ -11,11 +12,16 @@ from auditor import (
     compare_contracts,
     extract_document_data,
 )
-from schemas import OutputLanguage
+from schemas import ContractAuditReport, OutputLanguage
+from utils import (
+    generate_counter_proposal_docx,
+    generate_excel_report,
+    generate_word_report,
+)
 
 app = FastAPI(
     title="Verilogix AI — Contract & RFP Intelligence API",
-    version="1.0.0",
+    version="1.1.0",
 )
 
 app.add_middleware(
@@ -88,6 +94,36 @@ async def audit_endpoint(
         raise
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Audit failed: {str(exc)}") from exc
+
+
+@app.post("/export/{fmt}")
+def export_report_endpoint(
+    fmt: Literal["word", "redline", "excel"],
+    report: ContractAuditReport = Body(...),
+    filename: str = "contract",
+) -> StreamingResponse:
+    safe_name = "".join(c for c in filename.rsplit(".", 1)[0] if c.isalnum() or c in ("-", "_")) or "contract"
+
+    if fmt == "word":
+        buf = generate_word_report(report, filename=safe_name)
+        return StreamingResponse(
+            buf,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={"Content-Disposition": f'attachment; filename="{safe_name}_Audit_Report.docx"'},
+        )
+    if fmt == "redline":
+        buf = generate_counter_proposal_docx(report, filename=safe_name)
+        return StreamingResponse(
+            buf,
+            media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            headers={"Content-Disposition": f'attachment; filename="{safe_name}_Redline_Counter_Proposal.docx"'},
+        )
+    buf = generate_excel_report(report)
+    return StreamingResponse(
+        buf,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{safe_name}_Risk_Matrix.xlsx"'},
+    )
 
 
 @app.post("/ask")
@@ -190,4 +226,4 @@ async def timeline_endpoint(
         raise
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Timeline analysis failed: {str(exc)}") from exc
-  
+        
