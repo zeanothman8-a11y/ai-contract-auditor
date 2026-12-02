@@ -242,8 +242,6 @@ def audit_contract(
                 risk.playbook_violation = unmask_report_text(risk.playbook_violation, pii_mapping)
 
     return report
-
-
 def compare_contracts(
     original_bytes: bytes,
     revised_bytes: bytes,
@@ -268,18 +266,19 @@ def compare_contracts(
     )
 
     if orig_text.strip() and rev_text.strip():
+        diff_prefix = ""
         if use_quick_diff:
             diff_info = compute_quick_redline_diff(orig_text, rev_text)
-            contents: Any = (
+            diff_prefix = (
                 f"=== LOCAL DIFF PRE-SCAN (Similarity: {diff_info['similarity_pct']}%, "
                 f"+{diff_info['added_lines']} / -{diff_info['removed_lines']} lines) ===\n"
                 f"{diff_info['unified_diff']}\n\n"
-                f"=== FULL REVISED CONTRACT CONTEXT ===\n{rev_text}"
             )
-        else:
-            contents = (
-                f"=== ORIGINAL CONTRACT ===\n{orig_text}\n\n=== REVISED CONTRACT ===\n{rev_text}"
-            )
+        contents: Any = (
+            f"{diff_prefix}"
+            f"=== ORIGINAL CONTRACT ===\n{orig_text[:45000]}\n\n"
+            f"=== REVISED CONTRACT ===\n{rev_text[:45000]}"
+        )
         model_name = "gemini-3.5-flash-lite"
     else:
         contents = [
@@ -298,8 +297,6 @@ def compare_contracts(
         response_schema=ContractComparisonReport,
     )
     return ContractComparisonReport.model_validate_json(response.text)
-
-
 def ask_contract_question(
     pdf_bytes: bytes | None,
     api_key: str,
