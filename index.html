@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verilogix AI — Contract & RFP Intelligence</title>
+  <title>Verilogix AI — Contract & RFP Intelligence Suite</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-0: #050811;
       --bg-1: #0b1120;
-      --card: rgba(15, 23, 42, 0.82);
+      --card: rgba(15, 23, 42, 0.86);
       --card-border: rgba(56, 189, 248, 0.22);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -25,20 +25,17 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
       background:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.22), transparent 38%),
+        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.24), transparent 38%),
         radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.16), transparent 40%),
         linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 16px 60px;
+      padding: 18px 14px 70px;
     }
 
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1180px; margin: 0 auto; }
 
     .topbar {
       display: flex;
@@ -51,30 +48,17 @@
       border: 1px solid var(--card-border);
       border-radius: 16px;
       backdrop-filter: blur(14px);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
-    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .status-pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 12px;
       border-radius: 999px;
       background: rgba(16, 185, 129, 0.14);
       color: #6ee7b7;
@@ -82,163 +66,194 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.72), rgba(2, 132, 199, 0.22));
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.94), rgba(30, 41, 59, 0.75), rgba(2, 132, 199, 0.22));
       border: 1px solid rgba(56, 189, 248, 0.32);
       border-radius: 22px;
-      padding: 26px 24px;
-      margin-bottom: 20px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
 
     .badge {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
       color: var(--accent);
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 11px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1 {
-      font-size: clamp(1.6rem, 4vw, 2.5rem);
+      font-size: clamp(1.45rem, 3.6vw, 2.2rem);
       font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      margin-bottom: 10px;
+      line-height: 1.25;
+      margin-bottom: 8px;
       background: linear-gradient(90deg, #ffffff 0%, #bae6fd 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .hero p {
-      color: #cbd5e1;
-      font-size: 0.98rem;
-      line-height: 1.6;
-      max-width: 760px;
-      margin-bottom: 18px;
+    .hero p { color: #cbd5e1; font-size: 0.92rem; line-height: 1.65; max-width: 850px; }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
     }
+
+    .tab-btn {
+      background: rgba(15, 23, 42, 0.85);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      padding: 11px 12px;
+      border-radius: 13px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(37, 99, 235, 0.35));
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+    }
+
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
 
     .panel {
       background: var(--card);
       border: 1px solid var(--card-border);
       border-radius: 18px;
-      padding: 18px;
+      padding: 16px;
       backdrop-filter: blur(12px);
+      margin-bottom: 16px;
     }
 
     .panel-title {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    label {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
 
-    input, select {
+    input[type="text"], input[type="password"], select, textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 11px;
       border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(2, 6, 23, 0.75);
+      background: rgba(2, 6, 23, 0.8);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.88rem;
-      margin-bottom: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    textarea { min-height: 62px; resize: vertical; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      cursor: pointer;
     }
 
     .dropzone {
       border: 1.5px dashed rgba(56, 189, 248, 0.45);
       border-radius: 14px;
-      padding: 20px 14px;
+      padding: 18px 12px;
       text-align: center;
       background: rgba(2, 6, 23, 0.45);
       margin-bottom: 12px;
       cursor: pointer;
     }
 
-    .dropzone:hover {
-      border-color: var(--accent);
-      background: rgba(14, 165, 233, 0.08);
-    }
+    .dropzone:hover { border-color: var(--accent); background: rgba(14, 165, 233, 0.08); }
 
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     button {
       border: none;
-      border-radius: 12px;
-      padding: 11px 16px;
+      border-radius: 11px;
+      padding: 10px 14px;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-
-    button:active { transform: scale(0.98); }
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
       color: #fff;
-      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
       flex: 1;
     }
 
     .btn-ghost {
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.88);
       color: #e2e8f0;
       border: 1px solid rgba(148, 163, 184, 0.25);
     }
 
+    .btn-export {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-mini {
+      padding: 5px 10px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      color: #bae6fd;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .metric {
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 15px;
-      padding: 14px;
+      border-radius: 14px;
+      padding: 12px 14px;
     }
 
-    .metric .k {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .metric .v {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
+    .metric .k { font-size: 0.74rem; color: var(--muted); margin-bottom: 4px; }
+    .metric .v { font-size: 1.3rem; font-weight: 800; }
 
     .danger-text { color: #f87171; }
     .warn-text { color: #fbbf24; }
@@ -248,19 +263,19 @@
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(239, 68, 68, 0.45);
       color: #fecaca;
-      padding: 12px 15px;
-      border-radius: 14px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 16px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
     }
 
     .risk-item {
-      background: rgba(2, 6, 23, 0.65);
+      background: rgba(2, 6, 23, 0.68);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      border-left: 4px solid var(--danger);
+      border-inline-start: 4px solid var(--danger);
       border-radius: 13px;
-      padding: 14px;
+      padding: 13px;
       margin-bottom: 10px;
     }
 
@@ -271,210 +286,794 @@
       gap: 8px;
       margin-bottom: 6px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+      flex-wrap: wrap;
     }
 
     .tag {
       font-size: 0.7rem;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: rgba(239, 68, 68, 0.2);
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.4);
     }
 
-    .risk-item p {
-      font-size: 0.84rem;
-      color: #cbd5e1;
-      line-height: 1.5;
-      margin-bottom: 6px;
+    .tag-ok { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.4); }
+    .tag-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
+
+    .risk-item p { font-size: 0.83rem; color: #cbd5e1; line-height: 1.55; margin-bottom: 6px; }
+
+    .quote-box {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.75);
+      border-inline-start: 2px solid #475569;
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 7px;
+      font-style: italic;
     }
 
     .fix-box {
-      font-size: 0.8rem;
-      color: #93c5fd;
-      background: rgba(37, 99, 235, 0.12);
+      font-size: 0.81rem;
+      color: #bfdbfe;
+      background: rgba(37, 99, 235, 0.13);
       border: 1px solid rgba(59, 130, 246, 0.28);
       padding: 8px 10px;
       border-radius: 9px;
+      line-height: 1.5;
     }
+
+    .summary-box {
+      background: rgba(2, 6, 23, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+
+    .table-wrap { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td {
+      padding: 9px 10px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      text-align: start;
+      vertical-align: top;
+    }
+    th { background: rgba(30, 41, 59, 0.85); color: #bae6fd; font-weight: 700; }
+
+    ul.clean-list { padding-inline-start: 18px; color: #cbd5e1; font-size: 0.84rem; line-height: 1.7; }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Topbar -->
     <div class="topbar">
       <div class="brand">
         <span class="brand-dot"></span>
         <span>VERILOGIX AI</span>
       </div>
-      <div class="status-pill" id="connStatus">● Live Executive Preview Mode</div>
+      <div class="top-actions">
+        <button class="btn-ghost" onclick="toggleLang()" id="langBtn">English</button>
+        <div class="status-pill" id="connStatus">● وضع المعاينة التنفيذية</div>
+      </div>
     </div>
 
+    <!-- Hero -->
     <div class="hero">
-      <div class="badge">AUTONOMOUS CONTRACT &amp; RFP INTELLIGENCE</div>
-      <h1>Catch High-Risk Clauses Before You Sign.</h1>
-      <p>
-        Instant clause extraction, non-negotiable deal-breaker alerts, financial exposure estimates, and redline counter-proposals — engineered for high-stakes commercial agreements.
+      <div class="badge" id="heroBadge">منظومة الذكاء الاصطناعي الشاملة لتدقيق العقود وعروض الأسعار (RFP)</div>
+      <h1 id="heroTitle">تدقيق المخاطر، مقارنة النسخ، تتبع التفاوض، والتصدير القانوني الفوري</h1>
+      <p id="heroDesc">
+        منصة متكاملة لكشف الخطوط الحمراء (Deal-Breakers)، فحص مصفوفة الامتثال للـ RFP، إخفاء البيانات الحساسة (PII Masking)، مقارنة مسودات التعديل، وتوليد تقارير Word و Excel ومذكرات Redline جاهزة للتوقيع.
       </p>
     </div>
 
-    <div class="grid-2">
+    <!-- Shared Backend & Engine Settings -->
+    <div class="panel">
+      <div class="panel-title">
+        <span id="connTitle">⚙️ إعدادات المحرك، الاختصاص القانوني، وحماية البيانات</span>
+        <span style="color: var(--muted); font-size: 0.76rem;" id="connHint">تُطبق على جميع الأدوات أدناه</span>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label for="apiBaseUrl" id="apiLabel">رابط الخادم الأساسي (Backend Base URL)</label>
+          <input type="text" id="apiBaseUrl" placeholder="https://ai-contract-auditor.onrender.com" />
+        </div>
+        <div>
+          <label for="apiKeyInput" id="keyLabel">مفتاح Gemini API (اختياري إذا كان محفوظاً بالخادم)</label>
+          <input type="password" id="apiKeyInput" placeholder="AIzaSy..." />
+        </div>
+        <div>
+          <label for="jurisdiction" id="jurLabel">النظام القانوني / الاختصاص القضائي</label>
+          <select id="jurisdiction">
+            <option value="General International Commercial Law">القانون التجاري الدولي العام</option>
+            <option value="Common Law / UK / US">القانون العام (بريطانيا / أمريكا)</option>
+            <option value="UAE Law">قانون دولة الإمارات العربية المتحدة</option>
+            <option value="Saudi Arabian Law (KSA)">النظام التجاري السعودي</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="tabs-bar">
+      <button class="tab-btn active" onclick="switchTab('audit', this)" id="tabAuditBtn">🛡️ 1. تدقيق العقد / RFP</button>
+      <button class="tab-btn" onclick="switchTab('compare', this)" id="tabCompareBtn">⚖️ 2. مقارنة نسختين</button>
+      <button class="tab-btn" onclick="switchTab('ask', this)" id="tabAskBtn">💬 3. اسأل العقد</button>
+      <button class="tab-btn" onclick="switchTab('timeline', this)" id="tabTimelineBtn">📈 4. تتبع جولات التفاوض</button>
+    </div>
+
+    <!-- ==================== TAB 1: AUDIT & RFP ==================== -->
+    <div id="tab-audit" class="tab-section active">
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title">
+            <span id="uploadTitle">📄 رفع العقد أو ملف الـ RFP (صيغة PDF)</span>
+            <span style="color: var(--muted); font-size: 0.76rem;" id="fileLabel">لم يتم اختيار ملف</span>
+          </div>
+          <div class="dropzone" onclick="document.getElementById('pdfInput').click()">
+            <div style="font-size: 1.1rem; margin-bottom: 4px;" id="dropText">⬆️ اسحب ملف PDF هنا أو انقر للاختيار</div>
+            <div style="color: var(--muted); font-size: 0.76rem;" id="dropSub">يدعم العقود النصية والممسوحة ضوئياً (Scanned OCR) وعروض الأسعار</div>
+            <input type="file" id="pdfInput" accept=".pdf" style="display:none" onchange="onAuditFileChange(event)" />
+          </div>
+
+          <label for="dealBreakers" id="dbLabel">الخطوط الحمراء غير القابلة للتفاوض (Deal-Breakers)</label>
+          <textarea id="dealBreakers" placeholder="مثال: مسؤولية غير محدودة، نقل الملكية الفكرية المسبقة، شرط جزائي يتجاوز 10%"></textarea>
+
+          <label for="playbook" id="pbLabel">سياسة الشركة الداخلية (Company Playbook)</label>
+          <textarea id="playbook" placeholder="مثال: سقف التعويض لا يتجاوز 1x قيمة العقد السنوية؛ الدفع خلال 30 يوماً"></textarea>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span id="advTitle">🔒 قواعد إضافية وإخفاء البيانات الحساسة (PII Masking)</span>
+            <span style="color: var(--muted); font-size: 0.76rem;" id="docMetaBadge">Doc: Contract</span>
+          </div>
+
+          <label for="customRules" id="crLabel">قواعد امتثال مخصصة (Custom Compliance Rules)</label>
+          <textarea id="customRules" placeholder="مثال: التحقق من وجود بند القوة القاهرة والتحكيم التجاري"></textarea>
+
+          <label class="check-row">
+            <input type="checkbox" id="piiToggle" checked />
+            <span id="piiLabel">تفعيل إخفاء الإيميلات وأرقام الهواتف والحسابات تلقائياً قبل التحليل (PII Masking)</span>
+          </label>
+
+          <label for="customPii" id="customPiiLabel">أسماء شركات أو أشخاص سرية لإخفائها مؤقتاً (مفصولة بفاصلة)</label>
+          <input type="text" id="customPii" placeholder="مثال: شركة الأفق، أحمد المنصور، IBAN-9921" />
+
+          <div class="btn-row" style="margin-top: 8px;">
+            <button class="btn-primary" onclick="runAudit()" id="runBtn">⚡ بدء التدقيق الشامل</button>
+            <button class="btn-ghost" onclick="loadSampleAudit()" id="sampleBtn">معاينة تقرير كامل</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="alertBox" class="alert-banner">
+        🛑 تنبيه خط أحمر: تم رصد انتهاك لبند غير قابل للتفاوض يتطلب تعديلاً إلزامياً قبل التوقيع.
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k" id="kScore">مؤشر المخاطر</div>
+          <div class="v danger-text" id="mScore">88 / 100</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kBreakers">الخطوط الحمراء</div>
+          <div class="v danger-text" id="mBreakers">1</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kExposure">التعرض المالي التقديري</div>
+          <div class="v warn-text" id="mExposure">$240,000</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kType">نوع المستند / الصفحات</div>
+          <div class="v ok-text" id="mType">Contract • 8p</div>
+        </div>
+      </div>
+
+      <!-- Export Bar -->
       <div class="panel">
         <div class="panel-title">
-          <span>📄 Upload Agreement (PDF)</span>
-          <span style="color: var(--muted); font-size: 0.76rem;" id="fileLabel">No file selected</span>
-        </div>
-        <div class="dropzone" onclick="document.getElementById('pdfInput').click()">
-          <div style="font-size: 1.2rem; margin-bottom: 4px;">⬆️ Drop PDF or Click to Select</div>
-          <div style="color: var(--muted); font-size: 0.78rem;">Supports contracts, MSAs, SLAs &amp; RFPs</div>
-          <input type="file" id="pdfInput" accept=".pdf" style="display:none" onchange="onFileChange(event)" />
+          <span id="exportTitle">📥 تصدير التقارير الاحترافية الجاهزة (Word / Redline / Excel)</span>
+          <span style="color: var(--muted); font-size: 0.76rem;" id="statusMsg">عرض نموذجي جاهز</span>
         </div>
         <div class="btn-row">
-          <button class="btn-primary" onclick="runAudit()">⚡ Run Risk Audit</button>
-          <button class="btn-ghost" onclick="loadSample()">Load Sample Risk Report</button>
+          <button class="btn-export" onclick="exportReport('word')" id="expWordBtn">📄 تحميل تقرير Word (.docx)</button>
+          <button class="btn-export" onclick="exportReport('redline')" id="expRedlineBtn">✍️ تحميل مذكرة التعديل المضاد Redline (.docx)</button>
+          <button class="btn-export" onclick="exportReport('excel')" id="expExcelBtn">📊 تحميل جدول المخاطر والـ RFP (.xlsx)</button>
+        </div>
+      </div>
+
+      <!-- Executive Summary & Missing Protections -->
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-title"><span id="sumTitle">📋 الملخص التنفيذي</span></div>
+          <div id="summaryBox" class="summary-box"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span id="missTitle">🛡️ البنود الوقائية الناقصة (Missing Protections)</span></div>
+          <ul id="missingList" class="clean-list"></ul>
+        </div>
+      </div>
+
+      <!-- Detected Risks -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="findingsTitle">🚨 المخاطر المكتشفة والصياغات البديلة (Alternative Wording)</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-mini" onclick="filterRisks('ALL')" id="fAll">الكل</button>
+            <button class="btn-mini" onclick="filterRisks('DEAL_BREAKER')" id="fDb">خطوط حمراء</button>
+            <button class="btn-mini" onclick="filterRisks('High')" id="fHigh">مرتفعة</button>
+            <button class="btn-mini" onclick="filterRisks('Medium')" id="fMed">متوسطة</button>
+          </div>
+        </div>
+        <div id="findingsList"></div>
+      </div>
+
+      <!-- RFP Compliance Matrix -->
+      <div class="panel">
+        <div class="panel-title"><span id="rfpTitle">📑 مصفوفة الامتثال لطلبات تقديم العروض (RFP Compliance Matrix)</span></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th id="thReq">البند</th>
+                <th id="thClientReq">متطلب العميل</th>
+                <th id="thStatus">حالة الامتثال</th>
+                <th id="thResp">الرد المقترح</th>
+              </tr>
+            </thead>
+            <tbody id="rfpTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Negotiation Email Draft -->
+      <div class="panel">
+        <div class="panel-title">
+          <span id="emailTitle">✉️ مسودة بريد التفاوض الدبلوماسي (Negotiation Email Draft)</span>
+          <button class="btn-mini" onclick="copyEmailDraft()" id="copyEmailBtn">نسخ البريد</button>
+        </div>
+        <div id="emailDraftBox" class="summary-box"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 2: COMPARE ==================== -->
+    <div id="tab-compare" class="tab-section">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="compPanelTitle">⚖️ مقارنة العقد الأصلي مع النسخة المعدلة وكشف الفخاخ المخفية</span>
+          <span style="color: var(--muted); font-size: 0.76rem;" id="compStatus">جاهز للمقارنة</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label id="origLbl">1. العقد الأصلي (Original PDF)</label>
+            <input type="file" id="origPdfInput" accept=".pdf" />
+          </div>
+          <div>
+            <label id="revLbl">2. العقد المعدّل (Revised PDF)</label>
+            <input type="file" id="revPdfInput" accept=".pdf" />
+          </div>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="quickDiffToggle" checked />
+          <span id="quickDiffLbl">تفعيل الفحص المسبق للأسطر المعدّلة (Local Unified Diff Pre-Scan)</span>
+        </label>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="runCompare()" id="runCompareBtn">⚖️ مقارنة النسختين الآن</button>
+          <button class="btn-ghost" onclick="loadSampleCompare()" id="sampleCompBtn">معاينة نتيجة مقارنة</button>
+        </div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k" id="kImpScore">نسبة التحسن والأمان</div>
+          <div class="v ok-text" id="mImpScore">76 / 100</div>
+        </div>
+        <div class="metric">
+          <div class="k" id="kVerdict">التوصية القانونية النهائية</div>
+          <div class="v warn-text" id="mVerdict" style="font-size:1.05rem;">Requires Further Negotiation</div>
         </div>
       </div>
 
       <div class="panel">
+        <div class="panel-title"><span id="compSummaryTitle">📋 ملخص التغييرات بين النسختين</span></div>
+        <div id="compSummaryBox" class="summary-box"></div>
+        <div id="compChangesList"></div>
+      </div>
+    </div>
+
+    <!-- ==================== TAB 3: ASK CONTRACT ==================== -->
+    <div id="tab-ask" class="tab-section">
+      <div class="panel">
         <div class="panel-title">
-          <span>🔌 Backend &amp; Engine Connection</span>
-          <span style="color: var(--muted); font-size: 0.76rem;">Optional live API</span>
+          <span id="askPanelTitle">💬 اسأل المستشار القانوني الذكي عن أي بند في العقد</span>
+          <span style="color: var(--muted); font-size: 0.76rem;" id="askStatus">يدعم الاستشهاد برقم الصفحة والاقتباس</span>
         </div>
-        <label for="apiUrl">FastAPI Backend URL (Render / Hugging Face)</label>
-        <input type="text" id="apiUrl" placeholder="https://your-backend.onrender.com/audit" />
-        <label for="jurisdiction">Governing Law / Jurisdiction</label>
-        <select id="jurisdiction">
-          <option>General International Commercial Law</option>
-          <option>Common Law / UK / US</option>
-          <option>UAE Law</option>
-          <option>Saudi Arabian Law (KSA)</option>
-        </select>
+        <label id="askFileLbl">اختر ملف العقد (PDF)</label>
+        <input type="file" id="askPdfInput" accept=".pdf" />
+        <label id="askQuestionLbl">سؤالك حول العقد</label>
+        <textarea id="askQuestionInput" placeholder="مثال: ما هي شروط إنهاء العقد المبكر ومدة الإشعار المطلوبة؟"></textarea>
+        <div class="btn-row">
+          <button class="btn-primary" onclick="runAsk()" id="runAskBtn">🔍 الحصول على الإجابة من العقد</button>
+          <button class="btn-ghost" onclick="loadSampleAsk()" id="sampleAskBtn">معاينة إجابة نموذجية</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span id="askAnsTitle">📌 الإجابة الموثقة برقم الصفحة</span></div>
+        <div id="askAnswerBox" class="summary-box"></div>
       </div>
     </div>
 
-    <div id="alertBox" class="alert-banner">
-      🛑 DEAL-BREAKER TRIGGERED: 2 non-negotiable clauses detected (Unlimited Consequential Liability &amp; Asymmetric IP Assignment).
-    </div>
-
-    <div class="metrics">
-      <div class="metric">
-        <div class="k">Risk Score</div>
-        <div class="v danger-text" id="mScore">84 / 100</div>
-      </div>
-      <div class="metric">
-        <div class="k">Deal-Breakers</div>
-        <div class="v danger-text" id="mBreakers">2</div>
-      </div>
-      <div class="metric">
-        <div class="k">Est. Exposure</div>
-        <div class="v warn-text" id="mExposure">$240,000</div>
-      </div>
-      <div class="metric">
-        <div class="k">Redline Ready</div>
-        <div class="v ok-text" id="mStatus">4 Clauses</div>
-      </div>
-    </div>
-
-    <div class="panel" id="findingsPanel">
-      <div class="panel-title">
-        <span>🚨 Priority Clause Findings &amp; Redline Fixes</span>
-        <span style="color: var(--muted); font-size: 0.76rem;" id="statusMsg">Sample executive output</span>
-      </div>
-      <div id="findingsList">
-        <div class="risk-item">
-          <div class="risk-top">
-            <span>Section 9.2 — Unlimited Liability &amp; Indemnity</span>
-            <span class="tag">DEAL-BREAKER • HIGH</span>
-          </div>
-          <p>Exposes your company to uncapped indirect damages and third-party claims exceeding total contract value.</p>
-          <div class="fix-box"><strong>Suggested Redline:</strong> Cap aggregate liability at 1x fees paid in the preceding 12 months; exclude indirect/consequential damages.</div>
+    <!-- ==================== TAB 4: NEGOTIATION TIMELINE ==================== -->
+    <div id="tab-timeline" class="tab-section">
+      <div class="panel">
+        <div class="panel-title">
+          <span id="tlPanelTitle">📈 تتبع مسار جولات التفاوض المتعددة (V1 → V2 → V3...)</span>
+          <span style="color: var(--muted); font-size: 0.76rem;" id="tlStatus">ارفع نسختين أو أكثر بالترتيب الزمني</span>
         </div>
-        <div class="risk-item" style="border-left-color: var(--warn);">
-          <div class="risk-top">
-            <span>Section 12.1 — Unilateral IP Assignment</span>
-            <span class="tag" style="background: rgba(245,158,11,0.18); color:#fcd34d; border-color:rgba(245,158,11,0.4);">HIGH RISK</span>
-          </div>
-          <p>Transfers pre-existing tooling and reusable automation frameworks to the counterparty upon delivery.</p>
-          <div class="fix-box"><strong>Suggested Redline:</strong> Retain full ownership of pre-existing background IP and grant a non-exclusive license to deliverables only.</div>
+        <label id="tlFilesLbl">اختر ملفات النسخ بالترتيب الزمني (يمكن تحديد عدة ملفات PDF معاً)</label>
+        <input type="file" id="tlPdfInput" accept=".pdf" multiple />
+        <div class="btn-row">
+          <button class="btn-primary" onclick="runTimeline()" id="runTlBtn">📈 تحليل مسار التفاوض</button>
+          <button class="btn-ghost" onclick="loadSampleTimeline()" id="sampleTlBtn">معاينة خط زمني</button>
         </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span id="tlVerdictTitle">🧭 الخلاصة ونصائح كسب الجولة القادمة</span></div>
+        <div id="tlSummaryBox" class="summary-box"></div>
+        <div id="tlRoundsList"></div>
       </div>
     </div>
   </div>
 
   <script>
-    let selectedFile = null;
+    let currentLang = "ar";
+    let currentFilter = "ALL";
+    let auditFile = null;
+    let lastAuditReport = null;
 
-    function onFileChange(e) {
-      selectedFile = e.target.files[0] || null;
-      document.getElementById("fileLabel").textContent = selectedFile ? selectedFile.name : "No file selected";
+    const sampleAuditData = {
+      filename: "Enterprise_MSA_RFP_2026.pdf",
+      page_count: 8,
+      is_scanned: false,
+      document_type: "Contract",
+      contract_summary: "مسودة اتفاقية خدمات رئيسية بقيمة سنوية مرتفعة تتضمن التزامات تعويض غير محدودة السقف وبنداً ينقل ملكية الأدوات البرمجية المطوّرة مسبقاً للعميل. يُنصح بتعديل البندين الرئيسيين وإضافة بند القوة القاهرة قبل التوقيع.",
+      overall_risk_score: 88,
+      deal_breakers_triggered: 1,
+      estimated_financial_exposure: "$240,000",
+      detected_risks: [
+        {
+          clause_title: "البند 9.2 — المسؤولية غير المحدودة والتعويض",
+          page_number: 4,
+          risk_level: "High",
+          is_deal_breaker: true,
+          deal_breaker_reason: "ينتهك قاعدة الخط الأحمر: عدم جواز قبول مسؤولية تعويض غير محدودة السقف.",
+          exact_quote: "Provider shall indemnify Client without any monetary cap for all direct, indirect, and consequential losses.",
+          explanation: "يعرّض شركتك لمطالبات مالية مفتوحة تتجاوز إجمالي قيمة العقد.",
+          financial_exposure_estimate: "$200,000+",
+          playbook_violation: "الحد الأقصى للمسؤولية يجب ألا يتجاوز 1x رسوم العقد السنوية.",
+          recommended_action: "تحديد سقف المسؤولية واستبعاد الأضرار التبعية.",
+          alternative_wording: "تُحدَّد المسؤولية الإجمالية للمزود بحد أقصى يعادل إجمالي المبالغ المدفوعة خلال الـ 12 شهراً السابقة، ولا يتحمل أي طرف الأضرار التبعية غير المباشرة."
+        },
+        {
+          clause_title: "البند 12.1 — نقل الملكية الفكرية المسبقة",
+          page_number: 7,
+          risk_level: "High",
+          is_deal_breaker: false,
+          deal_breaker_reason: null,
+          exact_quote: "All software, scripts, and methodologies used during the engagement become sole property of Client.",
+          explanation: "يؤدي إلى فقدان ملكية أدواتك وأطر العمل الجاهزة مسبقاً لصالح الطرف الآخر.",
+          financial_exposure_estimate: "$40,000",
+          playbook_violation: "الاحتفاظ الكامل بالملكية الفكرية الخلفية (Background IP).",
+          recommended_action: "حصر النقل في المخرجات المخصصة فقط ومنح ترخيص استخدام للأدوات السابقة.",
+          alternative_wording: "يحتفظ المزود بكامل ملكيته للأدوات والبرمجيات المطورة مسبقاً، ويمنح العميل ترخيصاً غير حصري لاستخدامها ضمن مخرجات المشروع فقط."
+        }
+      ],
+      missing_protections: [
+        "بند القوة القاهرة (Force Majeure) لحماية الطرفين عند الظروف الطارئة.",
+        "بند تسوية النزاعات والتحكيم التجاري السريع.",
+        "فترة سماح 15 يوماً لتصحيح أي إخلال قبل حق الفسخ الفوري."
+      ],
+      rfp_compliance_matrix: [
+        {
+          requirement_number: "REQ-01",
+          client_requirement: "التزام وقت تشغيل للنظام بنسبة 99.9% شهرياً",
+          compliance_status: "Compliant",
+          bidder_response: "نلتزم بتوفير توافرية 99.9% مع مراقبة آلية على مدار الساعة."
+        },
+        {
+          requirement_number: "REQ-04",
+          client_requirement: "تشفير البيانات أثناء النقل والتخزين وفق معيار AES-256",
+          compliance_status: "Compliant",
+          bidder_response: "جميع البيانات مشفرة بمعيار TLS 1.3 أثناء النقل و AES-256 أثناء التخزين."
+        },
+        {
+          requirement_number: "REQ-09",
+          client_requirement: "قبول شرط جزائي بنسبة 25% عند التأخر ليوم واحد",
+          compliance_status: "Non-Compliant",
+          bidder_response: "نقترح غرامة تأخير متدرجة بحد أقصى 5% من قيمة الدفعة المتأخرة مع فترة سماح 5 أيام عمل."
+        }
+      ],
+      negotiation_email_draft: "السادة فريق الشؤون القانونية والمشتريات المحترمين،\n\nتحية طيبة وبعد،\nنشكركم على مشاركة مسودة الاتفاقية. بعد المراجعة القانونية والتجارية، يسعدنا المضي قدماً في التوقيع فور اعتماد التعديلات المحددة على البند 9.2 (تحديد سقف المسؤولية بـ 1x قيمة العقد السنوية) والبند 12.1 (الاحتفاظ بملكية الأدوات البرمجية المسبقة)، وفق الصياغات المرفقة.\n\nوتفضلوا بقبول فائق الاحترام."
+    };
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+      document.getElementById("tab-" + tabId).classList.add("active");
+      btnEl.classList.add("active");
     }
 
-    function loadSample() {
-      document.getElementById("alertBox").style.display = "block";
-      document.getElementById("mScore").textContent = "84 / 100";
-      document.getElementById("mBreakers").textContent = "2";
-      document.getElementById("mExposure").textContent = "$240,000";
-      document.getElementById("mStatus").textContent = "4 Clauses";
-      document.getElementById("statusMsg").textContent = "Loaded sample executive preview";
+    function toggleLang() {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langBtn").textContent = currentLang === "ar" ? "English" : "العربية";
+      applyUiLanguage();
+      if (lastAuditReport) renderAuditReport(lastAuditReport);
+    }
+
+    function applyUiLanguage() {
+      const ar = currentLang === "ar";
+      document.getElementById("heroBadge").textContent = ar
+        ? "منظومة الذكاء الاصطناعي الشاملة لتدقيق العقود وعروض الأسعار (RFP)"
+        : "COMPLETE CONTRACT & RFP AI INTELLIGENCE SUITE";
+      document.getElementById("heroTitle").textContent = ar
+        ? "تدقيق المخاطر، مقارنة النسخ، تتبع التفاوض، والتصدير القانوني الفوري"
+        : "Risk Auditing, Version Comparison, Negotiation Timeline & Instant Export";
+      document.getElementById("heroDesc").textContent = ar
+        ? "منصة متكاملة لكشف الخطوط الحمراء (Deal-Breakers)، فحص مصفوفة الامتثال للـ RFP، إخفاء البيانات الحساسة (PII Masking)، مقارنة مسودات التعديل، وتوليد تقارير Word و Excel ومذكرات Redline."
+        : "Detect deal-breakers, audit RFP compliance matrices, mask sensitive PII locally, compare redlined drafts, and export ready-to-send Word, Redline DOCX, and Excel reports.";
+      document.getElementById("connTitle").textContent = ar ? "⚙️ إعدادات المحرك، الاختصاص القانوني، وحماية البيانات" : "⚙️ Engine, Jurisdiction & Security Settings";
+      document.getElementById("apiLabel").textContent = ar ? "رابط الخادم الأساسي (Backend Base URL)" : "Backend Base URL";
+      document.getElementById("keyLabel").textContent = ar ? "مفتاح Gemini API (اختياري إذا كان محفوظاً بالخادم)" : "Gemini API Key (Optional if set on server)";
+      document.getElementById("jurLabel").textContent = ar ? "النظام القانوني / الاختصاص القضائي" : "Governing Law / Jurisdiction";
+      document.getElementById("tabAuditBtn").textContent = ar ? "🛡️ 1. تدقيق العقد / RFP" : "🛡️ 1. Contract & RFP Audit";
+      document.getElementById("tabCompareBtn").textContent = ar ? "⚖️ 2. مقارنة نسختين" : "⚖️ 2. Compare Versions";
+      document.getElementById("tabAskBtn").textContent = ar ? "💬 3. اسأل العقد" : "💬 3. Ask Contract";
+      document.getElementById("tabTimelineBtn").textContent = ar ? "📈 4. تتبع جولات التفاوض" : "📈 4. Negotiation Timeline";
+      document.getElementById("uploadTitle").textContent = ar ? "📄 رفع العقد أو ملف الـ RFP (صيغة PDF)" : "📄 Upload Contract or RFP (PDF)";
+      document.getElementById("dropText").textContent = ar ? "⬆️ اسحب ملف PDF هنا أو انقر للاختيار" : "⬆️ Drop PDF here or click to select";
+      document.getElementById("dbLabel").textContent = ar ? "الخطوط الحمراء غير القابلة للتفاوض (Deal-Breakers)" : "Non-Negotiable Deal-Breakers";
+      document.getElementById("pbLabel").textContent = ar ? "سياسة الشركة الداخلية (Company Playbook)" : "Company Internal Legal Playbook";
+      document.getElementById("advTitle").textContent = ar ? "🔒 قواعد إضافية وإخفاء البيانات الحساسة (PII Masking)" : "🔒 Custom Rules & Local PII Masking";
+      document.getElementById("crLabel").textContent = ar ? "قواعد امتثال مخصصة (Custom Compliance Rules)" : "Custom Compliance Rules";
+      document.getElementById("piiLabel").textContent = ar ? "تفعيل إخفاء الإيميلات وأرقام الهواتف والحسابات تلقائياً (PII Masking)" : "Auto-mask emails, phones & account IDs locally (PII Masking)";
+      document.getElementById("customPiiLabel").textContent = ar ? "أسماء شركات أو أشخاص سرية لإخفائها مؤقتاً (مفصولة بفاصلة)" : "Custom sensitive names/terms to redact (comma-separated)";
+      document.getElementById("runBtn").textContent = ar ? "⚡ بدء التدقيق الشامل" : "⚡ Run Full Audit";
+      document.getElementById("sampleBtn").textContent = ar ? "معاينة تقرير كامل" : "Load Full Sample";
+      document.getElementById("exportTitle").textContent = ar ? "📥 تصدير التقارير الاحترافية الجاهزة (Word / Redline / Excel)" : "📥 Export Professional Reports (Word / Redline / Excel)";
+      document.getElementById("expWordBtn").textContent = ar ? "📄 تحميل تقرير Word (.docx)" : "📄 Download Word Report (.docx)";
+      document.getElementById("expRedlineBtn").textContent = ar ? "✍️ تحميل مذكرة التعديل المضاد Redline (.docx)" : "✍️ Download Redline Counter-Proposal (.docx)";
+      document.getElementById("expExcelBtn").textContent = ar ? "📊 تحميل جدول المخاطر والـ RFP (.xlsx)" : "📊 Download Excel Matrix (.xlsx)";
+    }
+
+    function getBaseUrl() {
+      return document.getElementById("apiBaseUrl").value.trim().replace(/\/+$/, "");
+    }
+
+    function appendCommonFields(fd) {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      fd.append("jurisdiction", document.getElementById("jurisdiction").value);
+      fd.append("output_language", currentLang === "ar" ? "Arabic" : "English");
+      if (key) fd.append("api_key", key);
+    }
+
+    function onAuditFileChange(e) {
+      auditFile = e.target.files[0] || null;
+      document.getElementById("fileLabel").textContent = auditFile
+        ? auditFile.name
+        : (currentLang === "ar" ? "لم يتم اختيار ملف" : "No file selected");
+    }
+
+    function filterRisks(f) {
+      currentFilter = f;
+      if (lastAuditReport) renderAuditReport(lastAuditReport);
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt || "");
+    }
+
+    function copyEmailDraft() {
+      copyText(document.getElementById("emailDraftBox").textContent);
+    }
+
+    function renderAuditReport(data) {
+      lastAuditReport = data;
+      const ar = currentLang === "ar";
+      const breakers = data.deal_breakers_triggered ?? 0;
+
+      document.getElementById("alertBox").style.display = breakers > 0 ? "block" : "none";
+      document.getElementById("mScore").textContent = `${data.overall_risk_score ?? 0} / 100`;
+      document.getElementById("mBreakers").textContent = breakers;
+      document.getElementById("mExposure").textContent = data.estimated_financial_exposure || "N/A";
+      document.getElementById("mType").textContent = `${data.document_type || "Contract"} • ${data.page_count || "-"}p`;
+      document.getElementById("docMetaBadge").textContent = `Doc: ${data.document_type || "Contract"}`;
+      document.getElementById("summaryBox").textContent = data.contract_summary || "-";
+      document.getElementById("emailDraftBox").textContent = data.negotiation_email_draft || "-";
+
+      // Missing protections
+      const missEl = document.getElementById("missingList");
+      missEl.innerHTML = "";
+      (data.missing_protections || []).forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        missEl.appendChild(li);
+      });
+
+      // Risks list
+      const listEl = document.getElementById("findingsList");
+      listEl.innerHTML = "";
+      const risks = (data.detected_risks || []).filter(r => {
+        if (currentFilter === "ALL") return true;
+        if (currentFilter === "DEAL_BREAKER") return Boolean(r.is_deal_breaker);
+        return r.risk_level === currentFilter;
+      });
+
+      risks.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "risk-item";
+        if (r.risk_level === "Medium" && !r.is_deal_breaker) div.style.borderInlineStartColor = "var(--warn)";
+        const tag = r.is_deal_breaker ? (ar ? "خط أحمر • مرتفعة" : "DEAL-BREAKER • HIGH") : (r.risk_level || "RISK");
+        const redline = r.alternative_wording || r.recommended_action || "";
+        div.innerHTML = `
+          <div class="risk-top">
+            <span>${r.clause_title} (${ar ? "صفحة" : "Page"} ${r.page_number})</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <button class="btn-mini" onclick='copyText(${JSON.stringify(redline)})'>${ar ? "نسخ التعديل" : "Copy Redline"}</button>
+              <span class="tag">${tag}</span>
+            </div>
+          </div>
+          ${r.exact_quote ? `<div class="quote-box">"${r.exact_quote}"</div>` : ""}
+          <p>${r.explanation || ""}</p>
+          ${r.financial_exposure_estimate ? `<p><strong>${ar ? "التعرض المالي:" : "Exposure:"}</strong> ${r.financial_exposure_estimate}</p>` : ""}
+          ${r.playbook_violation ? `<p><strong>${ar ? "مخالفة السياسة:" : "Playbook:"}</strong> ${r.playbook_violation}</p>` : ""}
+          <div class="fix-box"><strong>${ar ? "الصياغة البديلة المقترحة:" : "Alternative Wording:"}</strong> ${redline}</div>
+        `;
+        listEl.appendChild(div);
+      });
+
+      // RFP Matrix
+      const rfpBody = document.getElementById("rfpTableBody");
+      rfpBody.innerHTML = "";
+      const rows = data.rfp_compliance_matrix || [];
+      if (!rows.length) {
+        rfpBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);">${ar ? "لا توجد بنود RFP في هذا المستند." : "No RFP requirements in this document."}</td></tr>`;
+      } else {
+        rows.forEach(m => {
+          const cls = m.compliance_status === "Compliant" ? "tag-ok" : (m.compliance_status === "Non-Compliant" ? "" : "tag-warn");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${m.requirement_number}</strong></td>
+            <td>${m.client_requirement}</td>
+            <td><span class="tag ${cls}">${m.compliance_status}</span></td>
+            <td>${m.bidder_response}</td>
+          `;
+          rfpBody.appendChild(tr);
+        });
+      }
+    }
+
+    function loadSampleAudit() {
+      renderAuditReport(sampleAuditData);
+      document.getElementById("statusMsg").textContent = currentLang === "ar" ? "تم تحميل معاينة شاملة لجميع الميزات" : "Loaded full feature sample";
     }
 
     async function runAudit() {
-      const apiUrl = document.getElementById("apiUrl").value.trim();
+      const base = getBaseUrl();
       const statusMsg = document.getElementById("statusMsg");
-      const connStatus = document.getElementById("connStatus");
-
-      if (!apiUrl) {
-        statusMsg.textContent = "No backend URL entered yet — showing instant interactive preview.";
-        connStatus.textContent = "● Preview Ready (Add Backend URL for Live API)";
+      if (!base) {
+        loadSampleAudit();
+        statusMsg.textContent = currentLang === "ar" ? "أدخل رابط الخادم بالأعلى للتدقيق الحي — يتم عرض المعاينة الآن" : "Enter Backend URL above for live audit — showing preview";
+        return;
+      }
+      if (!auditFile) {
+        statusMsg.textContent = currentLang === "ar" ? "يرجى اختيار ملف PDF أولاً." : "Please select a PDF file first.";
         return;
       }
 
-      if (!selectedFile) {
-        statusMsg.textContent = "Please select a PDF contract first.";
-        return;
-      }
-
-      statusMsg.textContent = "Sending contract to backend engine...";
-      connStatus.textContent = "● Connecting to Backend...";
-
+      statusMsg.textContent = currentLang === "ar" ? "جاري التدقيق الشامل..." : "Running full audit...";
       try {
-        const formData = new FormData();
-        formData.append("file", selectedFile);
-        formData.append("jurisdiction", document.getElementById("jurisdiction").value);
+        const fd = new FormData();
+        fd.append("file", auditFile);
+        fd.append("deal_breakers", document.getElementById("dealBreakers").value);
+        fd.append("company_playbook", document.getElementById("playbook").value);
+        fd.append("custom_rules", document.getElementById("customRules").value);
+        fd.append("enable_pii_masking", document.getElementById("piiToggle").checked);
+        fd.append("custom_pii_terms_raw", document.getElementById("customPii").value);
+        appendCommonFields(fd);
 
-        const res = await fetch(apiUrl, { method: "POST", body: formData });
+        const res = await fetch(`${base}/audit`, { method: "POST", body: fd });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
+        renderAuditReport(data);
+        statusMsg.textContent = currentLang === "ar" ? "تم التدقيق المباشر بنجاح." : "Live audit completed.";
+        document.getElementById("connStatus").textContent = currentLang === "ar" ? "● متصل بالخادم المباشر" : "● Connected";
+      } catch (err) {
+        statusMsg.textContent = "Error: " + err.message;
+      }
+    }
 
-        document.getElementById("mScore").textContent = (data.overall_risk_score ?? 0) + " / 100";
-        document.getElementById("mBreakers").textContent = data.deal_breakers_triggered ?? 0;
-        document.getElementById("mExposure").textContent = data.estimated_financial_exposure || "N/A";
-        document.getElementById("mStatus").textContent = ((data.detected_risks || []).length) + " Clauses";
+    async function exportReport(fmt) {
+      const base = getBaseUrl();
+      const statusMsg = document.getElementById("statusMsg");
+      if (!base || !lastAuditReport) {
+        statusMsg.textContent = currentLang === "ar"
+          ? "يتطلب التصدير ربط رابط الخادم (Backend URL) وإجراء تدقيق أولاً."
+          : "Export requires a connected Backend URL and an audit report.";
+        return;
+      }
+      try {
+        const fname = encodeURIComponent(lastAuditReport.filename || "contract");
+        const res = await fetch(`${base}/export/${fmt}?filename=${fname}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(lastAuditReport)
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = fmt === "excel" ? "Risk_Matrix.xlsx" : (fmt === "redline" ? "Redline_Counter_Proposal.docx" : "Audit_Report.docx");
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (err) {
+        statusMsg.textContent = "Export error: " + err.message;
+      }
+    }
 
-        const listEl = document.getElementById("findingsList");
-        listEl.innerHTML = "";
-        (data.detected_risks || []).forEach(r => {
+    // ---- COMPARE ----
+    function loadSampleCompare() {
+      document.getElementById("mImpScore").textContent = "76 / 100";
+      document.getElementById("mVerdict").textContent = "Requires Further Negotiation";
+      document.getElementById("compSummaryBox").textContent =
+        "تمت الاستجابة لتعديل سقف المسؤولية المالية بنجاح، لكن الطرف الآخر أضاف شرط تجديد تلقائي صامت لمدة 24 شهراً في البند 14.";
+      document.getElementById("compChangesList").innerHTML = `
+        <div class="risk-item" style="border-inline-start-color: var(--ok);">
+          <div class="risk-top"><span>سقف المسؤولية (البند 9.2)</span><span class="tag tag-ok">Improved / Accepted</span></div>
+          <p>تم تحديد سقف التعويض بـ 1x قيمة العقد السنوية بدلاً من المسؤولية غير المحدودة.</p>
+        </div>
+        <div class="risk-item">
+          <div class="risk-top"><span>التجديد التلقائي الصامت (البند 14)</span><span class="tag">New Hidden Risk Added</span></div>
+          <p>تمت إضافة فقرة تجدد العقد تلقائياً لسنتين ما لم يُرسل إشعار قبل 90 يوماً.</p>
+        </div>
+      `;
+    }
+
+    async function runCompare() {
+      const base = getBaseUrl();
+      const st = document.getElementById("compStatus");
+      const f1 = document.getElementById("origPdfInput").files[0];
+      const f2 = document.getElementById("revPdfInput").files[0];
+      if (!base || !f1 || !f2) {
+        loadSampleCompare();
+        st.textContent = currentLang === "ar" ? "عرض معاينة (اربط الخادم واختر الملفين للمقارنة الحية)" : "Preview loaded";
+        return;
+      }
+      st.textContent = currentLang === "ar" ? "جاري مقارنة النسختين..." : "Comparing versions...";
+      try {
+        const fd = new FormData();
+        fd.append("original_file", f1);
+        fd.append("revised_file", f2);
+        fd.append("use_quick_diff", document.getElementById("quickDiffToggle").checked);
+        appendCommonFields(fd);
+        const res = await fetch(`${base}/compare`, { method: "POST", body: fd });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        document.getElementById("mImpScore").textContent = `${data.overall_improvement_score} / 100`;
+        document.getElementById("mVerdict").textContent = data.final_recommendation;
+        document.getElementById("compSummaryBox").textContent = data.executive_comparison_summary;
+        const wrap = document.getElementById("compChangesList");
+        wrap.innerHTML = "";
+        (data.changes_breakdown || []).forEach(c => {
           const div = document.createElement("div");
           div.className = "risk-item";
           div.innerHTML = `
-            <div class="risk-top">
-              <span>${r.clause_title || "Risk Clause"} (Page ${r.page_number || "-"})</span>
-              <span class="tag">${r.risk_level || "RISK"}</span>
-            </div>
-            <p>${r.explanation || ""}</p>
-            <div class="fix-box"><strong>Suggested Redline:</strong> ${r.alternative_wording || r.recommended_action || ""}</div>
+            <div class="risk-top"><span>${c.clause_topic}</span><span class="tag">${c.change_status}</span></div>
+            <p><strong>الأصل:</strong> ${c.original_text_summary}</p>
+            <p><strong>التعديل:</strong> ${c.revised_text_summary}</p>
+            <div class="fix-box">${c.risk_impact}</div>
           `;
-          listEl.appendChild(div);
+          wrap.appendChild(div);
         });
-
-        statusMsg.textContent = "Live audit completed from backend.";
-        connStatus.textContent = "● Connected to Live Backend";
+        st.textContent = currentLang === "ar" ? "اكتملت المقارنة." : "Comparison complete.";
       } catch (err) {
-        statusMsg.textContent = "Backend connection error: " + err.message;
-        connStatus.textContent = "● Backend Offline / Check URL";
+        st.textContent = "Error: " + err.message;
       }
     }
+
+    // ---- ASK ----
+    function loadSampleAsk() {
+      document.getElementById("askAnswerBox").textContent =
+        "وفقاً للبند 11.3 [PAGE 6]، يحق لأي طرف إنهاء العقد دون سبب بشرط تقديم إشعار خطي مسبق قبل 30 يوماً، مع استحقاق المزود لكافة الدفعات عن الأعمال المنجزة حتى تاريخ الإنهاء.";
+    }
+
+    async function runAsk() {
+      const base = getBaseUrl();
+      const st = document.getElementById("askStatus");
+      const f = document.getElementById("askPdfInput").files[0];
+      const q = document.getElementById("askQuestionInput").value.trim();
+      if (!base || !f || !q) {
+        loadSampleAsk();
+        return;
+      }
+      st.textContent = currentLang === "ar" ? "جاري استخراج الإجابة..." : "Querying contract...";
+      try {
+        const fd = new FormData();
+        fd.append("file", f);
+        fd.append("question", q);
+        appendCommonFields(fd);
+        const res = await fetch(`${base}/ask`, { method: "POST", body: fd });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        document.getElementById("askAnswerBox").textContent = data.answer;
+        st.textContent = currentLang === "ar" ? "تمت الإجابة." : "Answered.";
+      } catch (err) {
+        st.textContent = "Error: " + err.message;
+      }
+    }
+
+    // ---- TIMELINE ----
+    function loadSampleTimeline() {
+      document.getElementById("tlSummaryBox").textContent =
+        "الحالة العامة: انخفض مؤشر المخاطر من 88 في المسودة الأولى إلى 42 في المسودة الثانية. يُنصح بالتمسك بتعديل الملكية الفكرية قبل التوقيع النهائي.";
+      document.getElementById("tlRoundsList").innerHTML = `
+        <div class="risk-item">
+          <div class="risk-top"><span>Round 1 — Draft_V1.pdf</span><span class="tag">Risk: 88 / 100</span></div>
+          <p>المسودة الأولية من العميل وتحتوي على مسؤولية غير محدودة وتنازل كامل عن الملكية الفكرية.</p>
+        </div>
+        <div class="risk-item" style="border-inline-start-color: var(--ok);">
+          <div class="risk-top"><span>Round 2 — Draft_V2_Redlined.pdf</span><span class="tag tag-ok">Risk: 42 / 100</span></div>
+          <p>تم قبول تحديد سقف المسؤولية المالية؛ لا يزال بند الملكية الفكرية بحاجة لتوضيح نهائي.</p>
+        </div>
+      `;
+    }
+
+    async function runTimeline() {
+      const base = getBaseUrl();
+      const st = document.getElementById("tlStatus");
+      const files = document.getElementById("tlPdfInput").files;
+      if (!base || files.length < 2) {
+        loadSampleTimeline();
+        return;
+      }
+      st.textContent = currentLang === "ar" ? "جاري تحليل الجولات..." : "Analyzing rounds...";
+      try {
+        const fd = new FormData();
+        for (const f of files) fd.append("files", f);
+        appendCommonFields(fd);
+        const res = await fetch(`${base}/timeline`, { method: "POST", body: fd });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        document.getElementById("tlSummaryBox").textContent =
+          `${data.timeline_summary}\n\n${data.overall_negotiation_verdict}`;
+        const wrap = document.getElementById("tlRoundsList");
+        wrap.innerHTML = "";
+        (data.rounds || []).forEach(r => {
+          const div = document.createElement("div");
+          div.className = "risk-item";
+          div.innerHTML = `
+            <div class="risk-top"><span>Round ${r.round_number} — ${r.version_label}</span><span class="tag">Risk: ${r.round_risk_score} / 100</span></div>
+            <p>${r.key_changes_summary}</p>
+          `;
+          wrap.appendChild(div);
+        });
+        st.textContent = currentLang === "ar" ? "اكتمل التحليل الزمني." : "Timeline complete.";
+      } catch (err) {
+        st.textContent = "Error: " + err.message;
+      }
+    }
+
+    // Initialize with full sample preview
+    loadSampleAudit();
   </script>
-</body>
-  </html>
-  
