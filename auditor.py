@@ -14,13 +14,19 @@ from schemas import (
 from security import mask_sensitive_data, unmask_report_text
 
 SchemaT = TypeVar("SchemaT", bound=BaseModel)
+UNTRANSLATED_TERMS_AR = (
+    "RFP, PII, OCR, Redline, Deal-Breaker, Deal-Breakers, PDF, DOCX, XLSX, "
+    "API, Gemini API, Backend Base URL, AES-256, TLS 1.3, IBAN"
+)
+
+
 def _language_rule(output_language: OutputLanguage = "English") -> str:
     if output_language == "Arabic":
         return (
             " Write every output field, explanation, summary, draft, and answer strictly in clear, "
             "professional Arabic. Translate all prose, headings, labels, and descriptions into Arabic, "
-            "and keep untranslatable technical/legal acronyms, standards, codes, or exact contract quotes "
-            "only when necessary (such as RFP, PII, OCR, AES-256, TLS 1.3, Redline, IBAN, or exact cited clause quotes)."
+            f"and keep these untranslatable terms/acronyms unchanged when relevant: {UNTRANSLATED_TERMS_AR}, "
+            "or exact cited contract quotes/proper names from the source document."
         )
     if output_language == "Match Document Language":
         return (
@@ -30,9 +36,10 @@ def _language_rule(output_language: OutputLanguage = "English") -> str:
         )
     return (
         " Write every output field, explanation, summary, draft, and answer strictly in English "
-        "regardless of the input document or question language. Do NOT write Arabic text in outputs "
-        "except for exact Arabic quotes or proper names present in the source contract itself; keep "
-        "untranslatable legal/technical terms in English (such as RFP, PII, OCR, Redline, Deal-Breaker, Force Majeure)."
+        "regardless of the input document or question language. Do NOT write Arabic explanations, "
+        "headings, or labels in outputs—only keep exact Arabic quotes or proper names if they appear "
+        "literally inside the source contract itself. Keep untranslatable legal/technical terms in English "
+        "(such as RFP, PII, OCR, Redline, Deal-Breaker, Force Majeure)."
     )
 def extract_document_data(pdf_bytes: bytes) -> dict[str, Any]:
     """Extracts text with page markers alongside metadata (page_count, is_scanned)."""
